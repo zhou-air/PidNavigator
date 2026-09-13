@@ -1,0 +1,16 @@
+# ---- 编译产物 ----
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# ---- 本地产物与 AI 工作区 ----
+# artifacts\ 存放冒烟扫描结果、注册表备份等本机诊断记录，不进版本库
+artifacts/
+.workbuddy/
+
+# ---- 系统文件 ----
+Thumbs.db
+.DS_Store

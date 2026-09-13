@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0"
+                    AutodeskProduct="AutoCAD"
+                    ProductType="Application"
+                    Name="P&amp;ID Navigator"
+                    AppVersion="0.1.0"
+                    Description="P&amp;ID 位号快速搜索与导航：常驻非模态面板，扫描位号、即时搜索、双击平移定位（不改缩放）"
+                    Author="Local"
+                    ProductCode="{A66892E2-9633-4FB5-B884-4D76BD58EF33}">
+  <CompanyDetails Name="Local" Url="" Email="" />
+  <Components>
+    <!-- AutoCAD 2021 = R24.0。换版本需要用对应版本的 acdbmgd/acmgd 重新编译（-p:AutoCadInstallDir=...）。 -->
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.0" />
+
+    <!-- 主插件：调色板 UI + PIDNAV 命令 -->
+    <ComponentEntry AppName="PidNavigator"
+                    Version="0.1.0"
+                    ModuleName="./Contents/Windows/PidNavigator.dll"
+                    AppType=".Net"
+                    LoadOnAutoCADStartup="True"
+                    LoadOnCommandInvocation="True">
+      <Commands GroupName="PidNavigatorCommands">
+        <Command Global="PIDNAV" Local="PIDNAV" />
+      </Commands>
+    </ComponentEntry>
+
+    <!-- 无 WPF 的扫描/定位程序集：仅在需要时加载，提供无头扫描诊断命令 -->
+    <ComponentEntry AppName="PidNavigator.Cad"
+                    Version="0.1.0"
+                    ModuleName="./Contents/Windows/PidNavigator.Cad.dll"
+                    AppType=".Net"
+                    LoadOnAutoCADStartup="False"
+                    LoadOnCommandInvocation="True">
+      <Commands GroupName="PidNavigatorCadCommands">
+        <Command Global="PIDNAV_SCAN_TO_JSON" Local="PIDNAV_SCAN_TO_JSON" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

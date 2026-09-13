@@ -1,0 +1,19 @@
+{
+  "AllowedEntityTypes": ["TEXT", "MTEXT", "ATTRIB"],
+  "StripLeadingSlash": true,
+  "RemoveAllWhitespace": true,
+  "NormalizeUnicodeDashes": true,
+  "NearMissMinHyphenCount": 2,
+  "NearMissMaxLength": 64,
+  "NearMissCharacterPattern": "^[A-Z0-9/._()%+\\-]+$",
+  "Patterns": [
+    {
+      "Id": "STANDARD_4_FIELD",
+      "Regex": "^(?<service>[A-Z]{2,4})-(?<sequence>[0-9]{5}[A-Z]?)-(?<bore>[0-9]+(?:X[0-9]+)?)-(?<spec>[A-Z0-9]+)(?:-(?<suffix>[A-Z]))?$"
+    },
+    {
+      "Id": "SIZE_SPEC_3_FIELD",
+      "Regex": "^(?<service>[A-Z]{2,4})-(?<bore>[0-9]+X[0-9]+)-(?<spec>[A-Z0-9]+)$"
+    }
+  ]
+}

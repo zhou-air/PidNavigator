@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PidNavigator.Cad</RootNamespace>
+    <AssemblyName>PidNavigator.Cad</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AutoCadInstallDir Condition="'$(AutoCadInstallDir)' == ''">D:\AutoCAD 2021</AutoCadInstallDir>
+  </PropertyGroup>
+
+  <!--
+    这个程序集刻意「不用 WPF、不引 AdWindows」。
+    原因：accoreconsole（无头核心）加载引用 WPF 的程序集时进程会直接崩，
+    把扫描/定位这类逻辑放在这里，无头冒烟测试（PIDNAV_SCAN_TO_JSON）才跑得起来，
+    同时扫描逻辑也能被复用而不牵连 UI。
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\PidNavigator.Core\PidNavigator.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(AutoCadInstallDir)\AcCoreMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcDbMgd">
+      <HintPath>$(AutoCadInstallDir)\AcDbMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(AutoCadInstallDir)\AcMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\config\pid_extraction.json" Link="config\pid_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\config\tag_rules.json" Link="config\tag_rules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

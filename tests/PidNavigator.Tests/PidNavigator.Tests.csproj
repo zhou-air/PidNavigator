@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PidNavigator.Tests</RootNamespace>
+    <AssemblyName>PidNavigator.Tests</AssemblyName>
+    <!-- 刻意不设 PlatformTarget：保持 AnyCPU(PE32) 的默认 apphost。
+         本机实测 x64 apphost 的 net48 控制台程序启动即崩（0xC0000005），
+         而 AnyCPU 正常。插件 DLL 仍按 x64 编译，不受影响。 -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PidNavigator.Core\PidNavigator.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\config\pid_extraction.json" Link="config\pid_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\config\tag_rules.json" Link="config\tag_rules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
