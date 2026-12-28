@@ -1,4 +1,8 @@
-# P&ID Navigator V0.1
+# P&ID Navigator V0.1 · AutoCAD 管道号、设备及仪表位号快速搜索导航
+
+[English overview and quick start](README.en.md)
+
+**Offline AutoCAD P&ID tag search and navigation plugin.** 在 DWG 图内进行管线号、设备位号与仪表位号检索、即时过滤、重复位号循环定位；平移视口而不改变缩放比例。
 
 AutoCAD 的 P&ID 位号快速搜索与导航插件。**常驻、非模态、低干扰**：打开图纸 → 扫描位号 → 悬浮表格里输入即过滤 → 双击位号 → 视口平移过去（**不动缩放比例**）→ 继续正常画图。
 
@@ -7,6 +11,13 @@ AutoCAD 的 P&ID 位号快速搜索与导航插件。**常驻、非模态、低�
 - 全程离线：无网络、无 AI、无 OCR、无数据库、无后台服务
 
 ---
+
+## 常见使用场景
+
+- **怎样在 AutoCAD P&ID 中快速查找某个管道号或仪表位号？** 运行 `PIDNAV`，面板扫描当前模型空间，输入位号片段，双击定位。
+- **同一个位号出现多次怎么办？** 使用上一处/下一处按钮循环定位，保持当前缩放比例，无需关闭面板继续绘图。
+- **是否需要 AI、OCR 或联网？** 不需要；采用 DWG 文字和直接块属性及可配置确定性规则。扫描 PDF、嵌套块内部文字和跨图搜索不在 V0.1 范围。
+- **想核对图纸和 Navisworks 模型位号？** 查看 [NavisCAD](https://github.com/zhou-air/naviscad)，它提供跨二维/三维核对和 Excel 报告。
 
 ## 1. 快速开始
 
